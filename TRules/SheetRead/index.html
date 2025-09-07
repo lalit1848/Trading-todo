@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Trading Todo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px;
+    }
+    h1 { color: #2c3e50; }
+    #todoForm {
+      margin-bottom: 20px;
+    }
+    input {
+      padding: 8px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      padding: 8px 12px;
+      margin-left: 5px;
+      border: none;
+      background: #3498db;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #2980b9;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      width: 300px;
+    }
+    li {
+      background: white;
+      margin: 5px 0;
+      padding: 10px;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .delete-btn {
+      background: #e74c3c;
+    }
+    .delete-btn:hover {
+      background: #c0392b;
+    }
+  </style>
+</head>
+<body>
+  <h1>Trading Todo</h1>
+
+  <form id="todoForm">
+    <input type="text" id="todoInput" placeholder="Enter todo..." required>
+    <button type="submit">Add</button>
+  </form>
+
+  <ul id="todoList"></ul>
+
+  <script>
+    const API_URL = "https://68bdde9b227c48698f858c4d.mockapi.io/api/tradingtodo/todo";
+
+    const todoForm = document.getElementById("todoForm");
+    const todoInput = document.getElementById("todoInput");
+    const todoList = document.getElementById("todoList");
+
+    // Load todos
+    async function loadTodos() {
+      const res = await fetch(API_URL);
+      const todos = await res.json();
+      todoList.innerHTML = "";
+      todos.forEach(todo => {
+        const li = document.createElement("li");
+        li.textContent = todo.text;
+        const delBtn = document.createElement("button");
+        delBtn.textContent = "X";
+        delBtn.className = "delete-btn";
+        delBtn.onclick = async () => {
+          await fetch(`${API_URL}/${todo.id}`, { method: "DELETE" });
+          loadTodos();
+        };
+        li.appendChild(delBtn);
+        todoList.appendChild(li);
+      });
+    }
+
+    // Add todo
+    todoForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const newTodo = { text: todoInput.value };
+      await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(newTodo)
+      });
+      todoInput.value = "";
+      loadTodos();
+    });
+
+    // Initial load
+    loadTodos();
+  </script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Rules Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div id="password-overlay" class="password-overlay">
+        <div class="password-popup">
+            <h2>Enter Password</h2>
+            <input type="password" id="password-input" placeholder="Enter password" />
+            <button id="password-submit">Submit</button>
+            <p id="password-error" class="password-error">Incorrect password!</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Header with Tabs -->
+        <div class="header-card">
+            <div class="header-content">
+                <button id="rules-tab" class="tab-button active">Rules</button>
+                <h1>Trading Rules</h1>
+                <button id="todo-tab" class="tab-button">Todo</button>
+            </div>
+        </div>
+
+        <!-- Rules Content -->
+        <div id="rules-page" class="page-content active">
+            <div class="rules-container">
+                <div class="rule-card">
+                    <div class="rule-content">
+                        <h3 class="rule-title">Rule No 1</h3>
+                        <div class="rule-items">
+                            <div class="rule-item">
+                                <i data-lucide="check-circle" class="icon green"></i>
+                                <span>Small Loss, Big Profit</span>
+                            </div>
+                            <div class="rule-item">
+                                <i data-lucide="dollar-sign" class="icon green"></i>
+                                <span>If 100$: 0.01 Lot, 200$: 0.02 Lot</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rule-card">
+                    <div class="rule-content">
+                        <h3 class="rule-title">Rule No 2</h3>
+                        <div class="rule-items">
+                            <div class="rule-item">
+                                <i data-lucide="check-circle" class="icon blue"></i>
+                                <span>Breakout/Breakdown: Trade on pullback</span>
+                            </div>
+                            <div class="rule-item">
+                                <i data-lucide="trending-up" class="icon blue"></i>
+                                <span>Trade only in trend</span>
+                            </div>
+                            <div class="rule-item">
+                                <i data-lucide="trending-down" class="icon blue"></i>
+                                <span>In sideways: Sell on top, Buy on dip</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rule-card">
+                    <div class="rule-content">
+                        <h3 class="rule-title">Rule No 3</h3>
+                        <div class="rule-items">
+                            <div class="rule-item">
+                                <i data-lucide="check-circle" class="icon green"></i>
+                                <span>Only take trade when setup appears</span>
+                            </div>
+                            <div class="rule-item">
+                                <i data-lucide="check-circle" class="icon green"></i>
+                                <span>Wait for confirmation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rule-card">
+                    <div class="rule-content">
+                        <h3 class="rule-title">Do Not Do</h3>
+                        <div class="rule-items">
+                            <div class="rule-item">
+                                <i data-lucide="x-circle" class="icon red"></i>
+                                <span>Don't take reversal trade</span>
+                            </div>
+                            <div class="rule-item">
+                                <i data-lucide="x-circle" class="icon red"></i>
+                                <span>Don't hold losing trade</span>
+                            </div>
+                            <div class="rule-item">
+                                <i data-lucide="x-circle" class="icon red"></i>
+                                <span>Don't follow normal trader on YT</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Todo Content -->
+        <div id="todo-page" class="page-content">
+            <div class="todo-container">
+                <!-- Current Day Entry Form -->
+                <div class="entry-form-card" id="entry-form">
+                    <div class="entry-form-content">
+                        <div class="form-group">
+                            <label class="form-label">PNL:</label>
+                            <input type="number" id="pnl-input" class="pnl-input" placeholder="Enter PNL">
+                            <div class="form-group">
+                            <label class="form-label">Rule follow:</label>
+                            <div class="button-group">
+                                <button id="rule-yes" class="rule-button">Yes</button>
+                                <button id="rule-no" class="rule-button">No</button>
+                            </div>
+                            <button id="save-button" class="save-button" disabled>Save</button>
+                        </div>
+                        </div>
+
+                        <p id="locked-message" class="locked-message">Entry locked until tomorrow</p>
+                    </div>
+                </div>
+
+                <!-- Previous Entries -->
+                <div id="entries-container" class="entries-container">
+                    <h3 class="entries-title">All Saved Entries</h3>
+                    <div id="entries-list" class="entries-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
